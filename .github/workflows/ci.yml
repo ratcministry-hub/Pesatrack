@@ -73,3 +73,5 @@ jobs:
 # Deployment verification rerun after repository secrets were corrected.
 
 # Verify deployment after latest Supabase URL secret update.
+
+# Retry deployment with refreshed Cloudflare API token.
