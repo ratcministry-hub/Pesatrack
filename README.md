@@ -31,6 +31,8 @@ In Supabase Authentication settings, set the Site URL to the deployed PesaTrack 
 Apply migrations in order:
 - `0001_initial.sql`
 - `0002_security_and_sms_import.sql`
+- `0003_account_policy_hardening.sql`
+- `0004_household_write_policy_hardening.sql`
 
 RLS is the security boundary. API handlers verify the logged-in user and write using the user's session, never a service-role credential.
 
