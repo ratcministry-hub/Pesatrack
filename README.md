@@ -6,7 +6,7 @@ Mobile-first personal and household finance tracker for Kenya. Currency: KES.
 - Next.js App Router + TypeScript + Tailwind
 - Supabase Auth using secure SSR cookies
 - Supabase PostgreSQL with Row Level Security (RLS) for all financial records
-- Cloudflare Workers deployment using the official OpenNext adapter
+- Cloudflare Workers deployment using Cloudflare's recommended vinext integration
 - Android SMS import through the installed PesaTrack PWA share target. Users explicitly share selected messages; the app does not read the whole inbox.
 
 ## Local development
@@ -18,12 +18,12 @@ Mobile-first personal and household finance tracker for Kenya. Currency: KES.
 6. `npm test`
 
 ## Cloudflare deployment
-The repository workflow builds and deploys the Next.js app to the `pesatrack` Worker after tests pass. Add these repository Actions secrets:
+The repository workflow checks compatibility, builds the Next.js app and vinext Workers output, then deploys to the `pesatrack` Worker after tests pass. Add these repository Actions secrets:
 - `CLOUDFLARE_API_TOKEN`: token with permission to deploy Workers scripts for this account.
 - `NEXT_PUBLIC_SUPABASE_URL`: Supabase project URL.
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase anon/publishable key (safe for browser use when RLS is correctly enabled).
 
-The Cloudflare account ID is already set in `wrangler.jsonc`. Do not add a Supabase service-role key to GitHub, the browser, Android, or this repository. The app uses the user's Supabase JWT and RLS; it does not need a service-role key.
+The Cloudflare account ID is already set in `cloudflare.config.ts`. Do not add a Supabase service-role key to GitHub, the browser, Android, or this repository. The app uses the user's Supabase JWT and RLS; it does not need a service-role key.
 
 In Supabase Authentication settings, set the Site URL to the deployed PesaTrack URL and allow that URL plus its `/auth/callback` path in redirect URLs. Enable email confirmation if required by your security policy.
 
