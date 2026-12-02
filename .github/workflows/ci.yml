@@ -16,16 +16,23 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm test
-      - name: Report dependency audit findings
-        run: |
-          npm audit --json > /tmp/pesatrack-npm-audit.json || true
-          node -e "const a=require('/tmp/pesatrack-npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities||{},null,2)); for (const [name,p] of Object.entries(a.vulnerabilities||{})) console.log(name, JSON.stringify({severity:p.severity,range:p.range,nodes:p.nodes,via:p.via,fixAvailable:p.fixAvailable}));"
-          npm ls next @opennextjs/cloudflare @opennextjs/aws wrangler miniflare terser postcss --depth=3 || true
-      - name: Build Next.js application
+      - name: Check Next.js compatibility with vinext
+        run: npx vinext check
+      - name: Build original Next.js application
         run: npm run build
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      - name: Build Cloudflare Workers application
+        run: npm run build:vinext
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      - name: Report dependency audit findings
+        run: |
+          npm audit --json > /tmp/pesatrack-npm-audit.json || true
+          node -e "const a=require('/tmp/pesatrack-npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities||{},null,2)); for (const [name,p] of Object.entries(a.vulnerabilities||{})) console.log(name, JSON.stringify({severity:p.severity,range:p.range,nodes:p.nodes,via:p.via,fixAvailable:p.fixAvailable}));"
+          npm ls next vinext @vinext/cloudflare @cloudflare/vite-plugin cf vite --depth=2 || true
   deploy:
     if: github.event_name == 'push'
     needs: verify
@@ -48,9 +55,9 @@ jobs:
       - name: Install dependencies
         if: env.CLOUDFLARE_API_TOKEN != '' && env.NEXT_PUBLIC_SUPABASE_URL != '' && env.NEXT_PUBLIC_SUPABASE_ANON_KEY != ''
         run: npm install
-      - name: Deploy Next.js to Cloudflare Workers
+      - name: Deploy Next.js to Cloudflare Workers using vinext
         if: env.CLOUDFLARE_API_TOKEN != '' && env.NEXT_PUBLIC_SUPABASE_URL != '' && env.NEXT_PUBLIC_SUPABASE_ANON_KEY != ''
-        run: npm run deploy
+        run: npx @vinext/cloudflare deploy
       - name: Smoke test deployed application and unauthenticated API protection
         if: env.CLOUDFLARE_API_TOKEN != '' && env.NEXT_PUBLIC_SUPABASE_URL != '' && env.NEXT_PUBLIC_SUPABASE_ANON_KEY != ''
         run: |
