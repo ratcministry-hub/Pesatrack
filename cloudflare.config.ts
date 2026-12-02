@@ -6,7 +6,6 @@ export default defineConfig({
   entrypoint:'vinext/server/fetch-handler',
   compatibilityDate:'2026-12-02',
   compatibilityFlags:['nodejs_compat'],
-  previewUrls:true,
   observability:{
    enabled:true,
    headSamplingRate:1,
