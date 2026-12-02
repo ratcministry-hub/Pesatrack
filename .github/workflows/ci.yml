@@ -46,3 +46,13 @@ jobs:
       - name: Deploy Next.js to Cloudflare Workers
         if: env.CLOUDFLARE_API_TOKEN != '' && env.NEXT_PUBLIC_SUPABASE_URL != '' && env.NEXT_PUBLIC_SUPABASE_ANON_KEY != ''
         run: npm run deploy
+      - name: Smoke test deployed application and unauthenticated API protection
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.NEXT_PUBLIC_SUPABASE_URL != '' && env.NEXT_PUBLIC_SUPABASE_ANON_KEY != ''
+        run: |
+          BASE_URL="https://pesatrack.ratcministry.workers.dev"
+          curl --fail --silent "$BASE_URL/api/health" | tee /tmp/health.json
+          node -e "const h=require('/tmp/health.json'); if(!h.ok || !h.authConfigured) process.exit(1)"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' "$BASE_URL/api/transactions")" = "401"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' "$BASE_URL/api/budgets")" = "401"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' -X POST -H 'content-type: application/json' -d '{}' "$BASE_URL/api/mobile/transactions")" = "401"
+          curl --fail --silent "$BASE_URL/manifest.webmanifest" | grep -q '"share_target"'
