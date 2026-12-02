@@ -1,0 +1,13 @@
+{
+  "appId": "com.ratcministry.pesatrack",
+  "appName": "PesaTrack",
+  "webDir": "www",
+  "server": {
+    "url": "https://pesatrack.ratcministry.workers.dev",
+    "cleartext": false,
+    "allowNavigation": ["pesatrack.ratcministry.workers.dev"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
