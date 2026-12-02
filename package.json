@@ -4,8 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "vinext build",
-    "deploy": "vinext deploy",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint ."
   },
@@ -16,8 +15,7 @@
     "next": "^15.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "recharts": "^2.15.1",
-    "vinext": "latest"
+    "recharts": "^2.15.1"
   },
   "devDependencies": {
     "@types/node": "^22.13.4",
