@@ -1,3 +1,4 @@
+import {sameOriginRequest} from '@/lib/security';
 import {NextResponse} from 'next/server';
 import {createClient} from '@/lib/supabase/server';
 const periods=['weekly','monthly','annual'];
@@ -9,6 +10,7 @@ export async function GET(){
  return NextResponse.json({budgets:data});
 }
 export async function POST(req:Request){
+ if(!sameOriginRequest(req))return NextResponse.json({error:'Cross-origin request blocked'},{status:403});
  const supabase=await createClient();if(!supabase)return NextResponse.json({error:'Supabase is not configured'},{status:503});
  const {data:{user},error:a}=await supabase.auth.getUser();if(a||!user)return NextResponse.json({error:'Unauthorised'},{status:401});
  let b:Record<string,unknown>;try{b=await req.json()}catch{return NextResponse.json({error:'Invalid JSON'},{status:400})}
