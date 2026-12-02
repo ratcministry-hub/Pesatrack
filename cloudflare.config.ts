@@ -5,6 +5,14 @@ export default defineConfig({
   name:'pesatrack',
   entrypoint:'vinext/server/fetch-handler',
   compatibilityDate:'2026-12-02',
+  compatibilityFlags:['nodejs_compat'],
+  previewUrls:true,
+  observability:{
+   enabled:true,
+   headSamplingRate:1,
+   logs:{enabled:true,invocationLogs:true,persist:true,headSamplingRate:1},
+   traces:{enabled:false,persist:true,headSamplingRate:1}
+  },
   assets:{
    htmlHandling:'none',
    notFoundHandling:'none',
