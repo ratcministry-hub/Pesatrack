@@ -1,7 +1,9 @@
+import {sameOriginRequest} from '@/lib/security';
 import {NextResponse} from 'next/server';
 import {createClient} from '@/lib/supabase/server';
 import {parseKenyanTransactionSms} from '@/lib/sms-parser';
 export async function POST(req:Request){
+ if(!sameOriginRequest(req))return NextResponse.redirect(new URL('/?error=origin',req.url),303);
  const supabase=await createClient();if(!supabase)return NextResponse.redirect(new URL('/login?reason=setup',req.url),303);
  const {data:{user},error}=await supabase.auth.getUser();if(error||!user)return NextResponse.redirect(new URL('/login',req.url),303);
  const form=await req.formData();const raw=String(form.get('text')||form.get('title')||'').trim();
