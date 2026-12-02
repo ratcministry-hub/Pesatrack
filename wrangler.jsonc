@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "pesatrack",
+  "account_id": "127383c1a06ff944b08eac57f4a05a48",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-02",
   "compatibility_flags": ["nodejs_compat"],
@@ -9,6 +10,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "pesatrack"
+    }
+  ],
   "observability": {
     "enabled": true
   }
