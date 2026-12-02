@@ -16,6 +16,10 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm test
+      - name: Report dependency audit findings
+        run: |
+          npm audit --json > /tmp/pesatrack-npm-audit.json || true
+          node -e "const a=require('/tmp/pesatrack-npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities||{},null,2)); for (const [name,p] of Object.entries(a.vulnerabilities||{})) console.log(name, p.severity, p.range, JSON.stringify(p.fixAvailable));"
       - name: Build Next.js application
         run: npm run build
         env:
