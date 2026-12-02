@@ -35,7 +35,7 @@ jobs:
           node -e "const a=require('/tmp/pesatrack-npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities||{},null,2)); for (const [name,p] of Object.entries(a.vulnerabilities||{})) console.log(name, JSON.stringify({severity:p.severity,range:p.range,nodes:p.nodes,via:p.via,fixAvailable:p.fixAvailable}));"
           npm ls next vinext @vinext/cloudflare @cloudflare/vite-plugin cf vite --depth=2 || true
   deploy:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: verify
     runs-on: ubuntu-latest
     env:
