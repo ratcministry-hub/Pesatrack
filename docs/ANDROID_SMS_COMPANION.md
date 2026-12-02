@@ -12,7 +12,7 @@ PesaTrack uses Android's explicit Sharesheet integration instead of broad inbox-
 ## Privacy and safety
 - No READ_SMS or RECEIVE_SMS permission is requested.
 - Only the message(s) the user explicitly shares are submitted.
-- A temporary draft is stored against the authenticated user's account for at most 15 minutes.
+- Only normalized transaction fields are stored in an authenticated user's private review draft for 15 minutes; the original SMS body is never persisted.
 - The raw SMS is deleted after confirm; drafts expire and are cleaned on subsequent imports.
 - Only normalized transaction fields are retained.
 - All imported records are private by default and duplicate transaction references are rejected.
