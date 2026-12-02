@@ -58,7 +58,9 @@ jobs:
         run: npm install
       - name: Deploy Next.js to Cloudflare Workers using vinext
         if: env.CLOUDFLARE_API_TOKEN != '' && env.NEXT_PUBLIC_SUPABASE_URL != '' && env.NEXT_PUBLIC_SUPABASE_ANON_KEY != ''
-        run: npx @vinext/cloudflare deploy --force
+        run: |
+          npm run build:vinext
+          npx cf deploy --prebuilt --mode production --force
       - name: Smoke test deployed application and unauthenticated API protection
         if: env.CLOUDFLARE_API_TOKEN != '' && env.NEXT_PUBLIC_SUPABASE_URL != '' && env.NEXT_PUBLIC_SUPABASE_ANON_KEY != ''
         run: |
