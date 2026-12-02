@@ -69,3 +69,5 @@ jobs:
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' "$BASE_URL/api/budgets")" = "401"
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' -X POST -H 'content-type: application/json' -d '{}' "$BASE_URL/api/mobile/transactions")" = "401"
           curl --fail --silent "$BASE_URL/manifest.webmanifest" | grep -q '"share_target"'
+
+# Deployment verification rerun after repository secrets were corrected.
