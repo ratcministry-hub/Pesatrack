@@ -1,5 +1,6 @@
 name: PesaTrack CI and Cloudflare deployment
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
