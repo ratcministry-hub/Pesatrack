@@ -1,6 +1,9 @@
 node_modules
 .next
 .open-next
-.env*
+.wrangler
+.env
+.env.*
 !.env.example
-.DS_Store
+.dev.vars
+coverage
