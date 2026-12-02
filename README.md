@@ -37,7 +37,7 @@ Apply migrations in order:
 RLS is the security boundary. API handlers verify the logged-in user and write using the user's session, never a service-role credential.
 
 ## Android SMS ingestion
-Install PesaTrack as a PWA from Chrome on Android (menu → Add to Home screen). In Messages, select one or more M-Pesa/bank alerts and use Share → PesaTrack. PesaTrack temporarily holds the selected text for up to 15 minutes, parses it, displays a review screen, and saves only after confirmation. The raw draft is then deleted. No READ_SMS permission is requested and the app never uploads the whole inbox.
+Install PesaTrack as a PWA from Chrome on Android (menu → Add to Home screen). In Messages, select one or more M-Pesa/bank alerts and use Share → PesaTrack. PesaTrack parses the selected message, stores only normalized transaction fields in a private 15-minute review draft, and saves only after confirmation. The original SMS body is never stored. No READ_SMS permission is requested and the app never uploads the whole inbox.
 
 ## Safety boundaries
 - Never collect M-Pesa PINs, OTPs, passwords or full inbox contents.
