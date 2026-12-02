@@ -71,3 +71,5 @@ jobs:
           curl --fail --silent "$BASE_URL/manifest.webmanifest" | grep -q '"share_target"'
 
 # Deployment verification rerun after repository secrets were corrected.
+
+# Verify deployment after latest Supabase URL secret update.
