@@ -105,6 +105,18 @@ jobs:
         run: npx cap sync android
       - name: Build installable debug APK
         run: cd android && ./gradlew assembleDebug
+      - name: Install and launch PesaTrack in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell monkey -p com.ratcministry.pesatrack 1
+            sleep 15
+            adb shell pidof com.ratcministry.pesatrack
       - name: Upload PesaTrack APK
         uses: actions/upload-artifact@v4
         with:
