@@ -12,7 +12,10 @@ export function parseKenyanTransactionSms(text:string,now=new Date()):ParsedSms|
  const merchant=(clean.match(marker)?.[1]||'').replace(/\s+(?:0?\d{9,12}|254\d{9})\b.*$/,'').trim().slice(0,120);
  if(!merchant)return null;
  const ref=clean.match(/\b([A-Z0-9]{8,12})\s+Confirmed\b/i)?.[1]||'';
- const occurred=now.toISOString(),source=/M-?PESA|MPESA|\bConfirmed\b/i.test(clean)?'mpesa':'bank';
+ const dateMatch=clean.match(/\bon\s+(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})(?:\s+at\s+(\d{1,2}):(\d{2})\s*(AM|PM)?)?/i);
+ let occurred=now.toISOString();
+ if(dateMatch){const day=Number(dateMatch[1]),month=Number(dateMatch[2]),yearRaw=Number(dateMatch[3]),year=yearRaw<100?2000+yearRaw:yearRaw;let hour=Number(dateMatch[4]||0);const minute=Number(dateMatch[5]||0),ampm=(dateMatch[6]||'').toUpperCase();if(ampm==='PM'&&hour<12)hour+=12;if(ampm==='AM'&&hour===12)hour=0;if(day>=1&&day<=31&&month>=1&&month<=12&&hour<=23&&minute<=59){const local=new Date(Date.UTC(year,month-1,day,hour-3,minute));if(!Number.isNaN(local.getTime()))occurred=local.toISOString();}}
+ const source=/M-?PESA|MPESA|\bConfirmed\b/i.test(clean)?'mpesa':'bank';
  const basis=[amount.toFixed(2),merchant.toLowerCase(),direction,ref||clean.toLowerCase()].join('|');
  let h1=0x811c9dc5,h2=0x45d9f3b;
  for(let i=0;i<basis.length;i++){const c=basis.charCodeAt(i);h1=Math.imul(h1^c,0x01000193);h2=Math.imul(h2^c,0x5bd1e995);}
