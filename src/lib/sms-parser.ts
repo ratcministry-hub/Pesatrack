@@ -13,7 +13,8 @@ export function parseKenyanTransactionSms(text:string,now=new Date()):ParsedSms|
  const ref=clean.match(/\b([A-Z0-9]{8,12})\s+Confirmed\b/i)?.[1]||'';
  const occurred=now.toISOString();
  const basis=[amount.toFixed(2),merchant.toLowerCase(),direction,ref||clean.toLowerCase()].join('|');
- let hash=0;for(let i=0;i<basis.length;i++)hash=(Math.imul(31,hash)+basis.charCodeAt(i))|0;
- const dedupe_hash='sms-'+Math.abs(hash).toString(16)+'-'+encodeURIComponent(basis.slice(0,48));
+ let h1=0x811c9dc5,h2=0x45d9f3b;
+ for(let i=0;i<basis.length;i++){const c=basis.charCodeAt(i);h1=Math.imul(h1^c,0x01000193);h2=Math.imul(h2^c,0x5bd1e995);}
+ const dedupe_hash='sms-'+(h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0');
  return {amount,merchant,direction,occurred_at:occurred,source:'mpesa',description:clean.slice(0,300),dedupe_hash};
 }
