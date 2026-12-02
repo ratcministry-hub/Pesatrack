@@ -1,6 +1,8 @@
+import {sameOriginRequest} from '@/lib/security';
 import {NextResponse} from 'next/server';
 import {createClient} from '@/lib/supabase/server';
 export async function POST(req:Request){
+ if(!sameOriginRequest(req))return NextResponse.redirect(new URL('/?error=origin',req.url),303);
  const supabase=await createClient();if(!supabase)return NextResponse.redirect(new URL('/login',req.url),303);
  const {data:{user},error:a}=await supabase.auth.getUser();if(a||!user)return NextResponse.redirect(new URL('/login',req.url),303);
  const form=await req.formData(),id=String(form.get('draft_id')||'');
